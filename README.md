@@ -1,4 +1,66 @@
-# Projet_IA8
+# Detecteur de mails d'hameconnage (sujet 8) — Classification × Tool use
 
-**8. Détecteur de mails d'hameçonnage.** Un classifieur repère les mails suspects. Un agent l'appelle comme outil, ainsi que des outils d'analyse en lecture seule (liens contenus, domaine de l'expéditeur), et explique son verdict.
-Données : [zefang-liu/phishing-email-dataset](https://huggingface.co/datasets/zefang-liu/phishing-email-dataset) (Hugging Face, LGPL-3.0) : mails en anglais étiquetés hameçonnage ou légitimes.
+Un classifieur repere les mails suspects. Un agent LLM l'appelle comme **outil**, ainsi que des outils
+d'analyse en lecture seule (liens, domaine de l'expediteur), et **explique son verdict**.
+Consignes : [docs/consignes/Projet.md](docs/consignes/Projet.md) · Sujet : [docs/consignes/Sujet8.md](docs/consignes/Sujet8.md)
+
+## Installation et lancement
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[app,dev]"
+cp .env.example .env              # renseigner LLM_API_KEY (jamais committe)
+python scripts/train.py           # entraine, compare, enregistre models/ et reports/metrics.json
+python scripts/evaluate_agent.py  # experience tool use -> reports/agent_eval.json
+streamlit run app/streamlit_app.py
+pytest                            # tests unitaires (sans reseau ni cle)
+```
+
+## Architecture
+
+```
+Projet_IA8/
+├── pyproject.toml            dependances, config pytest/ruff, package installable
+├── .env.example  .gitignore  secrets hors du depot
+├── src/phishing_detector/    LOGIQUE METIER (aucune dependance a Streamlit)
+│   ├── config.py             chemins, constantes, LLMSettings (lit .env)
+│   ├── data.py               chargement + nettoyage (doublons, vides, troncature)
+│   ├── model.py              pipelines candidats, metriques, save/load (cache)
+│   ├── training.py           split train/validation/test, choix du modele
+│   ├── tools/
+│   │   ├── links.py          analyse des liens (fonction pure)
+│   │   ├── sender.py         analyse du domaine expediteur (fonction pure)
+│   │   └── registry.py       Tool = schema JSON + fonction ; run_tool() ; classify_mail
+│   ├── agent.py              PhishingAgent : boucle LLM + outils, client injecte
+│   └── evaluation.py         experience sur cas annotes
+├── scripts/                  points d'entree CLI (train.py, evaluate_agent.py)
+├── app/streamlit_app.py      interface : couche mince au-dessus du package
+├── tests/                    pytest, faux client LLM
+├── data/raw/                 Phishing_Email.csv (HF zefang-liu, LGPL-3.0)
+├── data/eval/                annotated_cases.json (cas annotes a la main)
+├── models/                   classifier.joblib (genere, ignore par git)
+├── reports/                  metrics.json, agent_eval.json (resultats des experiences)
+└── docs/                     consignes, cours et TP copies de IA_BUT3
+```
+
+### Pourquoi cette organisation
+- **Separation des responsabilites** : donnees, modele, outils, agent, interface sont des modules distincts. L'interface n'appelle que le package ; on pourrait la remplacer par Gradio ou FastAPI sans toucher a la logique.
+- **Package `src/` installable** (`pip install -e .`) : imports stables, pas de `sys.path` bricole, memes imports dans scripts, app et tests.
+- **Entrainement hors de l'appli** (exigence du sujet) : `scripts/train.py` produit `models/classifier.joblib`, charge une seule fois (`lru_cache`) ; l'appli ne reentraine jamais.
+- **Outils = fonctions pures** (texte -> dict) separees de leur description pour le LLM : testables sans LLM, en lecture seule (moindre privilege face a l'injection de prompt). Le registre est le seul endroit a modifier pour ajouter un outil.
+- **Injection de dependance du client LLM** : l'agent recoit son client ; les tests utilisent un faux client scripte (deterministe, gratuit, sans cle).
+- **Configuration en un point** (`config.py`) : chemins et secrets ne sont pas disperses ; aucune cle dans le code (`.env` ignore, `.env.example` fourni).
+- **Rigueur experimentale** : doublons retires avant le split (pas de fuite), modele choisi sur validation, test utilise une seule fois, resultats ecrits dans `reports/`.
+- **Donnees et resultats separes du code** (`data/`, `models/`, `reports/`) : reproductibilite, et le binaire du modele n'est pas versionne.
+
+## Donnees
+[zefang-liu/phishing-email-dataset](https://huggingface.co/datasets/zefang-liu/phishing-email-dataset), Hugging Face, **LGPL-3.0**. 18 650 mails anglais ; 17 537 apres retrait des textes vides et doublons exacts (37,4 % de phishing).
+
+## Experiences et resultats
+**Classification** : TF-IDF (uni+bigrammes) ; regression logistique C=1 / C=10 et Naive Bayes compares sur validation ; C=10 retenu (F1 validation 0,978). Test : precision 0,989, rappel 0,983, F1 0,986 ; matrice [[2181, 15], [23, 1289]]. Metrique cle : le **rappel** (un phishing manque coute plus cher qu'une fausse alerte).
+**Tool use** : `python scripts/evaluate_agent.py` — **A COMPLETER** avec vos resultats ; agrandir `data/eval/annotated_cases.json` (20-30 cas, dont des pieges).
+
+## Limites (a completer avec vos constats)
+- Le classifieur lit le texte seul (ni en-tetes, ni liens reels, ni pieces jointes). Scores tres eleves : possibles artefacts du jeu (fusion de plusieurs collectes) ; a tester sur des mails recents. Exemple : un mail GitHub legitime obtient 0,42.
+- Mails en anglais uniquement ; outils heuristiques (listes courtes), sans SPF/DKIM/DMARC.
+- Injection de prompt : mail delimite et traite comme donnee, sans garantie ; outils en lecture seule.
