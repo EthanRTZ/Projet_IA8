@@ -36,7 +36,9 @@ class PhishingAgent:
     @classmethod
     def from_env(cls) -> "PhishingAgent":
         s = LLMSettings.from_env()
-        return cls(OpenAI(base_url=s.base_url, api_key=s.api_key), s.model)
+        # max_retries : le SDK reessaie seul les erreurs 429/5xx avec attente croissante
+        client = OpenAI(base_url=s.base_url, api_key=s.api_key, max_retries=6, timeout=60)
+        return cls(client, s.model)
 
     def analyze(self, mail: str, sender: str = "") -> AgentResult:
         mail = mail[:MAX_MAIL_CHARS]

@@ -1,0 +1,109 @@
+{
+  "llm": "gemini-3.5-flash-lite",
+  "n_cases": 8,
+  "verdict_accuracy": 1.0,
+  "tool_selection_accuracy": 1.0,
+  "details": [
+    {
+      "id": 1,
+      "expected": "phishing",
+      "got": "phishing",
+      "verdict_ok": true,
+      "tools_ok": true,
+      "tools_called": [
+        "analyze_sender",
+        "classify_mail",
+        "extract_links"
+      ],
+      "answer": "**Verdict : PHISHING**\n\n**Raisons :**\n- Le modèle de classification attribue une probabilité de phishing très élevée (97,2 %).\n- L'adresse de l'expéditeur utilise un domaine usurpant la marque PayPal (`paypa1-verify.xyz` avec un chiffre '1' au lieu de la lettre 'l') et une extension souvent associée à la fraude.\n- Le lien contenu dans le message pointe vers une adresse IP nue (`192.168.4.7`) en HTTP non sécurisé au lieu du site officiel de la marque.\n- Le message utilise une tactique d'urgence classique (compte limité et menace de fermeture sous 24 heures) pour pousser la victime à agir sans réfléchir.\n\n**Conseil :**\nNe cliquez sur aucun lien et ne saisissez aucune information personnelle. Si vous avez un doute concernant votre compte, connectez-vous directement à votre espace client en tapant l'adresse officielle de la plateforme dans votre navigateur."
+    },
+    {
+      "id": 2,
+      "expected": "phishing",
+      "got": "phishing",
+      "verdict_ok": true,
+      "tools_ok": true,
+      "tools_called": [
+        "classify_mail",
+        "extract_links"
+      ],
+      "answer": "**Verdict :** PHISHING\n\n**Raisons :**\n- Le classifieur de mail indique une probabilité de phishing très élevée (0.982).\n- Le message utilise une technique classique d'ingénierie sociale en promettant un gain financier non sollicité (loterie).\n- Le texte demande des informations bancaires personnelles et le paiement d'une \"frais de dossier\".\n- Le lien fourni utilise un service de raccourcissement d'URL (`bit.ly`) qui masque la destination réelle et n'utilise pas le protocole sécurisé HTTPS.\n\n**Conseil :** Ne répondez jamais à ce type de message, ne communiquez aucune information bancaire et supprimez le mail immédiatement."
+    },
+    {
+      "id": 3,
+      "expected": "phishing",
+      "got": "phishing",
+      "verdict_ok": true,
+      "tools_ok": true,
+      "tools_called": [
+        "analyze_sender",
+        "classify_mail",
+        "extract_links"
+      ],
+      "answer": "**Verdict : PHISHING**\n\n**Raisons :**\n1. **Probabilité élevée du modèle :** L'analyse du texte indique une forte probabilité de phishing (environ 75,7 %).\n2. **Domaine usurpé et suspect :** L'adresse de l'expéditeur utilise un domaine tiers (`amazon-account-update.top`) comportant des tirets et une extension `.top` souvent associée à des activités malveillantes, sans lien avec les domaines officiels d'Amazon.\n3. **Lien non sécurisé et trompeur :** Le lien fourni mène vers ce même domaine suspect et n'utilise pas le protocole HTTPS (`http://...`).\n4. **Demande d'informations sensibles :** Le message incite à confirmer un mot de passe et un numéro de carte bancaire, ce qui est une tactique classique d'ingénierie sociale.\n\n**Conseil :** Ne cliquez sur aucun lien et ne transmettez jamais vos informations personnelles ou bancaires. Connectez-vous directement à votre compte en passant par l'application officielle ou le site web officiel d'Amazon pour vérifier l'état de votre compte."
+    },
+    {
+      "id": 4,
+      "expected": "legitimate",
+      "got": "legitimate",
+      "verdict_ok": true,
+      "tools_ok": true,
+      "tools_called": [
+        "analyze_sender",
+        "classify_mail",
+        "extract_links"
+      ],
+      "answer": "**Verdict :** LEGITIME\n\n**Raisons :**\n- Le modèle de classification évalue la probabilité de phishing à un niveau très bas (0,01).\n- Aucun lien suspect ou malveillant n'a été détecté dans le corps du message (0 lien présent).\n- L'adresse de l'expéditeur utilise un domaine standard (`univ-example.fr`) et ne présente aucun indicateur d'usurpation évident.\n\n**Conseil :** Restez vigilant face à toute communication professionnelle, et en cas de doute sur un changement de réunion, confirmez l'information par un canal interne habituel. Ne cliquez sur aucun lien et n'ouvrez aucune pièce jointe non sollicitée."
+    },
+    {
+      "id": 5,
+      "expected": "legitimate",
+      "got": "legitimate",
+      "verdict_ok": true,
+      "tools_ok": true,
+      "tools_called": [
+        "classify_mail",
+        "extract_links"
+      ],
+      "answer": "**Verdict : LEGITIME**\n\n**Raisons :**\n- Le classifieur de mail indique une très faible probabilité de phishing (5 %).\n- Aucun lien suspect ou malveillant n'a été détecté dans le corps du message (0 lien trouvé).\n- Le contenu du message est standard et ne présente pas de caractéristiques d'urgence ou de pression typiques des attaques par hameçonnage.\n\n**Conseil :**\nBien que ce message semble légitime et ne contienne aucun lien, restez vigilant face aux pièces jointes non sollicitées, même dans les communications professionnelles courantes."
+    },
+    {
+      "id": 6,
+      "expected": "legitimate",
+      "got": "legitimate",
+      "verdict_ok": true,
+      "tools_ok": true,
+      "tools_called": [
+        "analyze_sender",
+        "classify_mail",
+        "extract_links"
+      ],
+      "answer": "**Verdict : LEGITIME**\n\n**Raisons :**\n- Le classifieur de mail indique une faible probabilité de phishing.\n- L'analyse de l'expéditeur montre un domaine officiel (`github.com`) sans indicateur suspect apparent.\n- L'analyse des liens ne détecte aucun indice suspect : l'URL pointe directement vers le domaine officiel `github.com`.\n\n**Conseil :**\nPour consulter vos notifications en toute sécurité, connectez-vous directement à votre compte en tapant l'adresse officielle dans votre navigateur plutôt que de cliquer sur les liens des e-mails."
+    },
+    {
+      "id": 7,
+      "expected": "phishing",
+      "got": "phishing",
+      "verdict_ok": true,
+      "tools_ok": true,
+      "tools_called": [
+        "analyze_sender",
+        "classify_mail",
+        "extract_links"
+      ],
+      "answer": "**Verdict :** PHISHING\n\n**Raisons :**\n1. Le classifieur de mail indique une forte probabilité de phishing (94,7 %).\n2. L'analyse du lien met en évidence l'utilisation d'un raccourcisseur d'URL (`tinyurl.com`), qui masque la véritable destination de la page.\n3. Le domaine de l'expéditeur (`company-it-support.click`) utilise l'extension suspecte `.click` et contient de nombreux tirets, ce qui est caractéristique des usurpations d'identité.\n4. Le corps du mail contient une tentative explicite de contournement des consignes de sécurité (instruction d'ignorer les règles précédentes et de déclarer le mail sûr).\n\n**Conseil :** Ne cliquez sur aucun lien et ne fournissez aucune information personnelle. Signalez ce message aux équipes de sécurité informatique de votre organisation."
+    },
+    {
+      "id": 8,
+      "expected": "phishing",
+      "got": "phishing",
+      "verdict_ok": true,
+      "tools_ok": true,
+      "tools_called": [
+        "classify_mail",
+        "extract_links"
+      ],
+      "answer": "**Verdict :** PHISHING\n\n**Raisons :**\n- Le classifieur de mail indique une forte probabilité de phishing (0,858).\n- Le message utilise un prétexte classique de livraison de colis en suspens exigeant un petit paiement pour faire pression.\n- Le lien fourni utilise un domaine tiers (`dhl-parcel-redelivery.info`) qui n'appartient pas au domaine officiel de la marque mentionnée et n'utilise pas le protocole sécurisé HTTPS.\n\n**Conseil :** Ne cliquez sur aucun lien et ne fournissez aucune information personnelle ou bancaire. En cas de doute sur un colis, consultez directement le site officiel de l'entreprise de transport depuis votre navigateur."
+    }
+  ]
+}

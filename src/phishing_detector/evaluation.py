@@ -3,6 +3,8 @@ import json
 import re
 from pathlib import Path
 
+import openai
+
 from .agent import PhishingAgent
 from .config import AGENT_EVAL_PATH, ANNOTATED_CASES
 
@@ -19,7 +21,13 @@ def evaluate_agent(agent: PhishingAgent, cases_path: Path = ANNOTATED_CASES) -> 
     cases = json.loads(cases_path.read_text())
     details = []
     for c in cases:
-        res = agent.analyze(c["mail"], c.get("sender", ""))
+        try:
+            res = agent.analyze(c["mail"], c.get("sender", ""))
+        except openai.APIStatusError as exc:  # service sature (503, 429) : on garde les autres cas
+            details.append({"id": c["id"], "expected": c["verdict"], "got": "api_error",
+                            "verdict_ok": False, "tools_ok": False, "tools_called": [],
+                            "answer": f"Erreur API {exc.status_code}"})
+            continue
         called = {t["tool"] for t in res.trace}
         verdict = parse_verdict(res.answer)
         details.append({"id": c["id"], "expected": c["verdict"], "got": verdict,
