@@ -17,15 +17,6 @@ dependencies = [
 
 [project.optional-dependencies]
 app = ["gradio>=5"]
-dev = ["pytest>=8", "ruff>=0.6"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["src"]
-
-[tool.ruff]
-line-length = 100
-src = ["src", "tests", "scripts", "app"]

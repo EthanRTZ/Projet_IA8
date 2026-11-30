@@ -1,11 +1,11 @@
-"""Agent : boucle LLM + outils (TP7). Le client LLM est injecte, donc remplacable par un faux en test."""
+"""Agent : boucle LLM + outils (TP7). Le client LLM est injecte, donc remplacable."""
 from dataclasses import dataclass, field
 from typing import Any
 
 from openai import OpenAI
 
 from .config import MAX_MAIL_CHARS, LLMSettings
-from .tools.registry import Tool, build_registry, run_tool
+from .tools import Tool, build_registry, run_tool
 
 SYSTEM_PROMPT = """Tu es un analyste securite qui evalue si un mail est du phishing.
 Methode : appelle classify_mail ; appelle extract_links ; si un expediteur est fourni, appelle

@@ -8,50 +8,31 @@ Consignes : [docs/consignes/Projet.md](docs/consignes/Projet.md) · Sujet : [doc
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -e ".[app,dev]"   # app = Gradio
+pip install -e ".[app]"
 cp .env.example .env              # renseigner LLM_API_KEY (jamais committe)
-python scripts/train.py           # entraine, compare, enregistre models/ et reports/metrics.json
-python scripts/evaluate_agent.py  # experience tool use -> reports/agent_eval.json
-python app/gradio_app.py       # puis ouvrir http://127.0.0.1:7860
-pytest                            # tests unitaires (sans reseau ni cle)
+python scripts/train.py           # classification : entraine, compare, enregistre le modele
+python scripts/evaluate_agent.py  # tool use : evalue l'agent sur les cas annotes
+python app/gradio_app.py          # puis ouvrir http://127.0.0.1:7860
 ```
 
-## Architecture
+## Les deux notions et leur code
+
+| Notion | Fichiers |
+|---|---|
+| **Classification** | `src/phishing_detector/data.py` (nettoyage), `model.py` (pipelines TF-IDF, metriques), `scripts/train.py` |
+| **Tool use** | `tools.py` (3 outils en lecture seule + schemas JSON), `agent.py` (boucle LLM + outils), `scripts/evaluate_agent.py` |
+
+Le classifieur est lui-meme un outil de l'agent (`classify_mail`), a cote de `extract_links` et `analyze_sender`.
+`app/gradio_app.py` est une interface mince ; `config.py` centralise chemins et lecture du `.env`.
 
 ```
-Projet_IA8/
-├── pyproject.toml            dependances, config pytest/ruff, package installable
-├── .env.example  .gitignore  secrets hors du depot
-├── src/phishing_detector/    LOGIQUE METIER (aucune dependance a Gradio)
-│   ├── config.py             chemins, constantes, LLMSettings (lit .env)
-│   ├── data.py               chargement + nettoyage (doublons, vides, troncature)
-│   ├── model.py              pipelines candidats, metriques, save/load (cache)
-│   ├── training.py           split train/validation/test, choix du modele
-│   ├── tools/
-│   │   ├── links.py          analyse des liens (fonction pure)
-│   │   ├── sender.py         analyse du domaine expediteur (fonction pure)
-│   │   └── registry.py       Tool = schema JSON + fonction ; run_tool() ; classify_mail
-│   ├── agent.py              PhishingAgent : boucle LLM + outils, client injecte
-│   └── evaluation.py         experience sur cas annotes
-├── scripts/                  points d'entree CLI (train.py, evaluate_agent.py)
-├── app/gradio_app.py         interface Gradio : couche mince au-dessus du package
-├── tests/                    pytest, faux client LLM
-├── data/raw/                 Phishing_Email.csv (HF zefang-liu, LGPL-3.0)
-├── data/eval/                annotated_cases.json (cas annotes a la main)
-├── models/                   classifier.joblib (genere, ignore par git)
-├── reports/                  metrics.json, agent_eval.json (resultats des experiences)
-└── docs/                     consignes, cours et TP copies de IA_BUT3
+src/phishing_detector/   logique (config, data, model, tools, agent)
+scripts/                 train.py, evaluate_agent.py
+app/gradio_app.py        interface
+data/raw/, data/eval/    CSV et cas annotes
+models/, reports/        modele genere (ignore par git), resultats des experiences
+docs/consignes/          enonce du projet et du sujet
 ```
-
-### Pourquoi cette organisation
-- **Separation des responsabilites** : donnees, modele, outils, agent, interface sont des modules distincts. L'interface n'appelle que le package ; on pourrait la remplacer par Streamlit ou FastAPI sans toucher a la logique.
-- **Package `src/` installable** (`pip install -e .`) : imports stables, pas de `sys.path` bricole, memes imports dans scripts, app et tests.
-- **Entrainement hors de l'appli** (exigence du sujet) : `scripts/train.py` produit `models/classifier.joblib`, charge une seule fois (`lru_cache`) ; l'appli ne reentraine jamais.
-- **Outils = fonctions pures** (texte -> dict) separees de leur description pour le LLM : testables sans LLM, en lecture seule (moindre privilege face a l'injection de prompt). Le registre est le seul endroit a modifier pour ajouter un outil.
-- **Injection de dependance du client LLM** : l'agent recoit son client ; les tests utilisent un faux client scripte (deterministe, gratuit, sans cle).
-- **Configuration en un point** (`config.py`) : chemins et secrets ne sont pas disperses ; aucune cle dans le code (`.env` ignore, `.env.example` fourni).
-- **Rigueur experimentale** : doublons retires avant le split (pas de fuite), modele choisi sur validation, test utilise une seule fois, resultats ecrits dans `reports/`.
-- **Donnees et resultats separes du code** (`data/`, `models/`, `reports/`) : reproductibilite, et le binaire du modele n'est pas versionne.
 
 ## Donnees
 [zefang-liu/phishing-email-dataset](https://huggingface.co/datasets/zefang-liu/phishing-email-dataset), Hugging Face, **LGPL-3.0**. 18 650 mails anglais ; 17 537 apres retrait des textes vides et doublons exacts (37,4 % de phishing).
