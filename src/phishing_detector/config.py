@@ -9,6 +9,7 @@ ANNOTATED_CASES = ROOT / "data" / "eval" / "annotated_cases.json"
 MODEL_PATH = ROOT / "models" / "classifier.joblib"
 METRICS_PATH = ROOT / "reports" / "metrics.json"
 AGENT_EVAL_PATH = ROOT / "reports" / "agent_eval.json"
+ERRORS_PATH = ROOT / "reports" / "classifier_errors.json"
 
 SEED = 42
 MAX_MAIL_CHARS = 5000  # borne les mails (un exemple du jeu fait 17 M de caracteres)

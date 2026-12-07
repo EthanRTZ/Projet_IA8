@@ -13,8 +13,8 @@ from sklearn.pipeline import Pipeline
 from .config import MAX_MAIL_CHARS, MODEL_PATH
 
 
-def _tfidf() -> TfidfVectorizer:
-    return TfidfVectorizer(ngram_range=(1, 2), min_df=3, max_features=100_000, sublinear_tf=True)
+def _tfidf(ngram_range: tuple[int, int] = (1, 2)) -> TfidfVectorizer:
+    return TfidfVectorizer(ngram_range=ngram_range, min_df=3, max_features=100_000, sublinear_tf=True)
 
 
 def candidate_models() -> dict[str, Pipeline]:
@@ -22,6 +22,8 @@ def candidate_models() -> dict[str, Pipeline]:
     return {
         "logreg_C=1": Pipeline([("tfidf", _tfidf()), ("clf", LogisticRegression(C=1, max_iter=1000))]),
         "logreg_C=10": Pipeline([("tfidf", _tfidf()), ("clf", LogisticRegression(C=10, max_iter=1000))]),
+        "logreg_C=10_unigrammes": Pipeline([("tfidf", _tfidf((1, 1))),
+                                            ("clf", LogisticRegression(C=10, max_iter=1000))]),
         "naive_bayes": Pipeline([("tfidf", _tfidf()), ("clf", ComplementNB())]),
     }
 

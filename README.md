@@ -20,13 +20,13 @@ python app/gradio_app.py          # puis ouvrir http://127.0.0.1:7860
 | Notion | Fichiers |
 |---|---|
 | **Classification** | `src/phishing_detector/data.py` (nettoyage), `model.py` (pipelines TF-IDF, metriques), `scripts/train.py` |
-| **Tool use** | `tools.py` (3 outils en lecture seule + schemas JSON), `agent.py` (boucle LLM + outils), `scripts/evaluate_agent.py` |
+| **Tool use** | `tools/` (`links.py`, `sender.py`, `registry.py` : 3 outils en lecture seule + schemas JSON), `agent.py` (boucle LLM + outils), `verdict.py`, `scripts/evaluate_agent.py` |
 
 Le classifieur est lui-meme un outil de l'agent (`classify_mail`), a cote de `extract_links` et `analyze_sender`.
 `app/gradio_app.py` est une interface mince ; `config.py` centralise chemins et lecture du `.env`.
 
 ```
-src/phishing_detector/   logique (config, data, model, tools, agent)
+src/phishing_detector/   logique (config, data, model, tools/, agent, verdict)
 scripts/                 train.py, evaluate_agent.py
 app/gradio_app.py        interface
 data/raw/, data/eval/    CSV et cas annotes
@@ -38,8 +38,23 @@ docs/consignes/          enonce du projet et du sujet
 [zefang-liu/phishing-email-dataset](https://huggingface.co/datasets/zefang-liu/phishing-email-dataset), Hugging Face, **LGPL-3.0**. 18 650 mails anglais ; 17 537 apres retrait des textes vides et doublons exacts (37,4 % de phishing).
 
 ## Experiences et resultats
-**Classification** : TF-IDF (uni+bigrammes) ; regression logistique C=1 / C=10 et Naive Bayes compares sur validation ; C=10 retenu (F1 validation 0,978). Test : precision 0,989, rappel 0,983, F1 0,986 ; matrice [[2181, 15], [23, 1289]]. Metrique cle : le **rappel** (un phishing manque coute plus cher qu'une fausse alerte).
-**Tool use** (`gemini-3.5-flash-lite`, 8 cas annotes a la main, temperature 0) : verdict correct **8/8** et bons outils appeles **8/8**. Les 3 outils sont appeles a chaque fois, y compris sur le cas d'injection de prompt (cas 7), que l'agent resiste a et signale comme indice de phishing. Le cas 6 (mail GitHub legitime, score classifieur 0,42) est correctement classe grace aux outils de liens et de domaine : les outils corrigent un classifieur incertain. **Prudence** : 8 cas faciles ne prouvent pas une robustesse ; l'agent appelle toujours tous les outils, donc le test ne mesure pas un vrai *choix* d'outils. A faire : agrandir a 20-30 cas pieges (phishing sans lien, mail legitime avec lien raccourci, expediteur absent, mail non anglais) et repeter plusieurs fois (variabilite du LLM).
+
+**Classification** (TF-IDF, split 80/20 stratifie, modele choisi sur un jeu de validation, test utilise une fois). Quatre modeles compares : regression logistique C=1 et C=10 (1-2 grammes), C=10 en unigrammes, Naive Bayes. Retenu : **regression logistique C=10 en unigrammes** (F1 validation 0,980, devant 0,979 pour les 1-2 grammes : difference negligeable). Test : F1 0,982, rappel 0,980, precision 0,984, matrice [[2175, 21], [26, 1286]]. Metrique cle : le **rappel** (un phishing manque coute plus cher qu'une fausse alerte). Les pires erreurs sont dans `reports/classifier_errors.json`.
+
+**Tool use** (`gemini-3.5-flash-lite`, temperature 0, **24 cas annotes a la main**, hors du jeu d'entrainement, 1 execution) :
+
+| Systeme | Exactitude | Rappel phishing | Cas faux |
+|---|---|---|---|
+| Classifieur seul | 62,5 % | 92 % | 9 |
+| LLM seul (sans outils) | 83 % | 100 % | 4 |
+| Agent avec outils | 79 % | 100 % | 5 |
+
+Constats honnetes :
+- Sur ces cas, **les outils n'ameliorent pas l'exactitude** (79 % contre 83 % : un cas de difference, dans le bruit d'une seule execution de 24 cas). Ils conservent un rappel de 100 %.
+- Les erreurs sont toutes des **faux positifs** : l'agent traite en phishing des mails legitimes (lien raccourci, notification Microsoft/Apple, message personnel court). Le classifieur, qui se trompe beaucoup hors distribution, tire le verdict vers « phishing ».
+- Le choix des outils est correct sur 100 % des cas mais **le prompt impose les outils** : cela ne mesure pas un vrai choix.
+- Les outils apportent surtout l'**explication** (raisons citant les resultats) et la resistance a l'injection de prompt (cas 7 et 16 correctement classes en phishing).
+- Limites de l'experience : 24 cas, une seule execution, cas rediges par nous (biais possible), un seul LLM.
 
 ## Limites (a completer avec vos constats)
 - Le classifieur lit le texte seul (ni en-tetes, ni liens reels, ni pieces jointes). Scores tres eleves : possibles artefacts du jeu (fusion de plusieurs collectes) ; a tester sur des mails recents. Exemple : un mail GitHub legitime obtient 0,42.

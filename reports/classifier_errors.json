@@ -1,0 +1,52 @@
+[
+  {
+    "true": "legitimate",
+    "proba": 0.989,
+    "text": "You are receiving this email because you signed up to \nreceive one of our free reports. If you would prefer \nnot to receive messages of this type, please \nunsubscribe by following the instructions at the \nbottom of this message.\nDear Investor,Thank you again for requesting our free special \nreport, "
+  },
+  {
+    "true": "phishing",
+    "proba": 0.014,
+    "text": "e-mail message From: enenkio@webtv.net (Robertï¿½Moore) Date: Thu, Sep 5, 2002, 8:36am To: UlafalaA@forumsec.org.fj Subject: HAWAI`I & ENENKIO KINGDOMS AMERICANS SHAME ! Sent e-mail message From: enenkio@webtv.net (Robertï¿½Moore) Date: Thu, Sep 5, 2002, 4:10am To: webmaster@cwis.org Subject: HAWAI`"
+  },
+  {
+    "true": "phishing",
+    "proba": 0.055,
+    "text": "From EnenKio The following message was recieved Saturday, 13 July 2002. Nothing has been amdended or changed. I hold no responcibility for the content of this message. Subject: EnenKio truth (Answers) Date: Sat, 13 Jul 2002 23:51 EST From: enenkio@webtv.net (Robert Moore) To:microfreedom@netscape.ne"
+  },
+  {
+    "true": "legitimate",
+    "proba": 0.904,
+    "text": "> This is getting better and better. You know 3K is utter shite how? I'm not going to be your spokesman, Eugen.  Figure it out yourself.over and out."
+  },
+  {
+    "true": "legitimate",
+    "proba": 0.897,
+    "text": "london visit hi maureen how many days are you coming over for ? in addition to the couple of days you ' ll be spending at brook hunt , i can see one further day with our metals people , and one extra day with rodrigo ( from rac ) looking at our inflation model . do you have 4 + days ? all the best s"
+  },
+  {
+    "true": "phishing",
+    "proba": 0.12,
+    "text": "junk mail : books for linguists plurabelle books has a new catalogue of second hand and out of print books in linguistics and history of linguistics available . it contains 250 titles . please ask for your free copy of the catalogue ( please include your mailing address if you want a paper copy ) or"
+  },
+  {
+    "true": "phishing",
+    "proba": 0.123,
+    "text": "important requested file ."
+  },
+  {
+    "true": "legitimate",
+    "proba": 0.875,
+    "text": "korean software for macintosh dear sir / madam , would you please send me any information about korean software for macintosh , iatl proceedings ?"
+  },
+  {
+    "true": "phishing",
+    "proba": 0.157,
+    "text": "poisoning diagnosis ' rock solid ' ( cnn ) - - the doctor who has overseen the treatment in vienna of ukrainian opposition leader viktor yushchenko says the diagnosis of dioxin poisoning is \" rock solid , \" but says more information must be obtained before medical authorities can determine the candi"
+  },
+  {
+    "true": "legitimate",
+    "proba": 0.814,
+    "text": "You are receiving this email because you signed up to \nreceive one of our free reports. If you would prefer \nnot to receive messages of this type, please \nunsubscribe by following the instructions at the \nbottom of this message.Dear Fool,Just before Enron plunged......16 of 17 Wall Street analysts w"
+  }
+]
