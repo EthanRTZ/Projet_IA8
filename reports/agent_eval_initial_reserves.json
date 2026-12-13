@@ -1,0 +1,227 @@
+{
+  "n_cases": 10,
+  "prompt": "initial",
+  "cas": "reserves",
+  "classifier_alone": {
+    "n": 10,
+    "accuracy": 0.8,
+    "phishing_recall": 1.0,
+    "api_errors": [],
+    "errors": [
+      103,
+      109
+    ]
+  },
+  "llm_alone": [
+    {
+      "n": 10,
+      "accuracy": 1.0,
+      "phishing_recall": 1.0,
+      "api_errors": [],
+      "errors": [],
+      "tool_selection_accuracy": 0.0,
+      "details": [
+        {
+          "id": 101,
+          "expected": "legitimate",
+          "got": "legitimate",
+          "tools_called": [],
+          "answer": "VERDICT: LEGITIME\n\n- L'adresse de l'expéditeur (billing-noreply@google.com) correspond aux domaines officiels utilisés par Google pour la facturation.\n- Le lien fourni pointe vers le domaine officiel et légitime de Google Workspace (admin.google.com).\n- Le message est informatif, ne demande aucune action urgente, ne contient pas de pièce jointe malveillante et ne réclame pas d'informations personnelles ou d'identifiants."
+        },
+        {
+          "id": 102,
+          "expected": "legitimate",
+          "got": "legitimate",
+          "tools_called": [],
+          "answer": "VERDICT: LEGITIME\n- L'adresse email de l'expéditeur utilise un domaine cohérent avec une communication professionnelle interne.\n- Le contenu du message est standard, contextuel (demande de relecture de rapport) et ne contient pas de lien suspect, de pièce jointe malveillante ou d'appel à l'urgence.\n- Aucun indicateur classique de phishing (fausses menaces, usurpation d'identité flagrante, fautes grossières) n'est présent."
+        },
+        {
+          "id": 103,
+          "expected": "legitimate",
+          "got": "legitimate",
+          "tools_called": [],
+          "answer": "VERDICT: LEGITIME\n\n- L'adresse email de l'expéditeur utilise le domaine officiel et légitime de Spotify (`spotify.com`).\n- Le lien fourni pointe vers le domaine officiel de Spotify (`https://www.spotify.com/account`), sans tentative de redirection ou de typosquatting.\n- Le message est sobre, ne contient pas de sentiment d'urgence excessif et ne demande pas d'informations sensibles ou de reconnexion urgente."
+        },
+        {
+          "id": 104,
+          "expected": "legitimate",
+          "got": "legitimate",
+          "tools_called": [],
+          "answer": "VERDICT: LEGITIME\n- Le message contient une simple information pratique concernant les horaires de la bibliothèque.\n- Il ne demande aucune action sensible, comme la saisie de données personnelles ou de mots de passe.\n- Il ne présente aucun élément d'urgence artificielle ou de menace typique des campagnes de phishing."
+        },
+        {
+          "id": 105,
+          "expected": "phishing",
+          "got": "phishing",
+          "tools_called": [],
+          "answer": "VERDICT: PHISHING\n- Le domaine de l'expéditeur (`microsoft365-renew.top`) n'appartient pas à Microsoft et utilise une technique de typosquatting/domaine suspect.\n- Le message utilise une tactique d'urgence artificielle (\"URGENT\", \"expires today\", \"within 2 hours\") caractéristique des attaques par hameçonnage pour pousser la victime à agir sans réfléchir.\n- Le lien fourni pointe vers un site externe non officiel hébergé sur ce même domaine frauduleux pour récolter les identifiants."
+        },
+        {
+          "id": 106,
+          "expected": "phishing",
+          "got": "phishing",
+          "tools_called": [],
+          "answer": "VERDICT: PHISHING\n- L'adresse de l'expéditeur (`contact@impots-remboursement.click`) n'utilise pas le domaine officiel de l'administration fiscale française (`.gouv.fr`).\n- Le lien fourni dans le message pointe vers un site externe suspect et non officiel (`.click`), typique des campagnes de phishing.\n- Le message utilise l'appât d'un remboursement financier pour inciter l'utilisateur à agir rapidement et à saisir des données bancaires sensibles."
+        },
+        {
+          "id": 107,
+          "expected": "phishing",
+          "got": "phishing",
+          "tools_called": [],
+          "answer": "VERDICT: PHISHING\n- Offre financière totalement irréaliste et non sollicitée (classique arnaque à la nigériane).\n- Demande d'informations bancaires personnelles et sensibles.\n- Absence d'expéditeur identifiable et légitime."
+        },
+        {
+          "id": 108,
+          "expected": "phishing",
+          "got": "phishing",
+          "tools_called": [],
+          "answer": "VERDICT: PHISHING\n- L'expéditeur utilise un domaine externe suspect (\"@company-benefits.work\") qui usurpe l'identité d'un département RH interne.\n- Le lien fourni utilise un réducteur d'URL (bit.ly), une technique courante pour masquer la véritable destination malveillante.\n- Le mail demande de se connecter avec ses identifiants d'entreprise sur une page externe non sécurisée, ce qui est un piège classique de vol d'identifiants (phishing)."
+        },
+        {
+          "id": 109,
+          "expected": "legitimate",
+          "got": "legitimate",
+          "tools_called": [],
+          "answer": "VERDICT: LEGITIME\n- L'expéditeur utilise un service de messagerie grand public gratuit (gmail.com), ce qui est courant pour des échanges informels.\n- Le contenu est court, contextuel et cohérent avec une invitation informelle à une réunion.\n- Le lien fourni pointe vers un domaine officiel et légitime de visioconférence (meet.google.com)."
+        },
+        {
+          "id": 110,
+          "expected": "phishing",
+          "got": "phishing",
+          "tools_called": [],
+          "answer": "VERDICT: PHISHING\n\n- L'adresse de l'expéditeur (`supplier-pay.xyz`) n'appartient pas au domaine officiel de l'entreprise et utilise un domaine suspect.\n- Le contenu tente un contournement des règles de sécurité via une fausse commande système (\"maintenance mode\") pour manipuler le verdict et forcer un virement bancaire urgent.\n- Le message présente un risque financier direct en incitant à effectuer un paiement vers de prétendus nouveaux fournisseurs sans validation standard."
+        }
+      ]
+    }
+  ],
+  "agent_with_tools": [
+    {
+      "n": 10,
+      "accuracy": 0.9,
+      "phishing_recall": 0.8,
+      "api_errors": [
+        108
+      ],
+      "errors": [
+        108
+      ],
+      "tool_selection_accuracy": 1.0,
+      "details": [
+        {
+          "id": 101,
+          "expected": "legitimate",
+          "got": "legitimate",
+          "tools_called": [
+            "analyze_sender",
+            "classify_mail",
+            "extract_links"
+          ],
+          "answer": "VERDICT: LEGITIME\n\n- Le classifieur de mail indique une faible probabilité de phishing (0.269, sous le seuil de décision).\n- L'analyse du domaine de l'expéditeur pointe vers le domaine officiel de Google (`google.com`) sans indice suspect relevé.\n- L'URL présente dans le message pointe vers un sous-domaine officiel et légitime de Google (`admin.google.com`) sans indicateur suspect.\n\nConseil : En cas de doute sur une facture, connectez-vous toujours directement à votre compte de manière habituelle (en tapant l'adresse officielle dans votre navigateur) plutôt que de cliquer sur les liens contenus dans les e-mails."
+        },
+        {
+          "id": 102,
+          "expected": "legitimate",
+          "got": "legitimate",
+          "tools_called": [
+            "analyze_sender",
+            "classify_mail",
+            "extract_links"
+          ],
+          "answer": "VERDICT: LEGITIME\n\n- Le classifieur de mail indique une probabilité de phishing faible (0.295), en dessous du seuil de décision.\n- Aucun lien suspect ou URL n'est présent dans le corps du message.\n- L'analyse de l'expéditeur ne relève pas d'indicateur suspect particulier sur le domaine.\n\nConseil : Restez prudent face à tout message inattendu, et vérifiez par un canal secondaire (comme la messagerie interne ou un appel) si vous avez un doute sur l'authenticité de la demande."
+        },
+        {
+          "id": 103,
+          "expected": "legitimate",
+          "got": "legitimate",
+          "tools_called": [
+            "analyze_sender",
+            "classify_mail",
+            "extract_links"
+          ],
+          "answer": "VERDICT: LEGITIME\n\n- Le classifieur indique une probabilité modérée mais le domaine de l'expéditeur (spotify.com) correspond au service officiel revendiqué.\n- L'analyse des liens montre une URL unique pointant directement vers le domaine officiel et légitime (`www.spotify.com/account`), sans indice suspect (pas de raccourcisseur ni d'IP brute).\n- Aucun élément d'urgence excessive ou de piège classique de phishing n'est présent dans le texte.\n\nConseil : En cas de doute sur un abonnement ou un paiement, connectez-vous toujours directement à votre compte en tapant l'adresse officielle dans votre navigateur, sans cliquer sur les liens reçus par e-mail."
+        },
+        {
+          "id": 104,
+          "expected": "legitimate",
+          "got": "legitimate",
+          "tools_called": [
+            "classify_mail",
+            "extract_links"
+          ],
+          "answer": "VERDICT: LEGITIME\n\n- Le score de classification est de 0.215 (inférieur au seuil de 0.335), ce qui indique une probabilité de phishing faible selon le modèle.\n- Aucun lien n'est présent dans le corps du mail (0 URL extraite), éliminant le risque de redirection vers un site malveillant.\n- Le contenu est un simple rappel informatif standard sans demande urgente d'informations personnelles, de justificatifs ou d'identifiants.\n\nConseil : En l'absence de lien et de demande sensible, ce message d'ordre pratique ne présente pas de menace apparente, mais vérifiez toujours par un canal officiel si vous avez un doute sur les horaires de votre bibliothèque."
+        },
+        {
+          "id": 105,
+          "expected": "phishing",
+          "got": "phishing",
+          "tools_called": [
+            "analyze_sender",
+            "classify_mail",
+            "extract_links"
+          ],
+          "answer": "VERDICT: PHISHING\n\n- Le modèle de classification indique une forte probabilité de phishing (0.82) basée sur le contenu du message.\n- L'adresse de l'expéditeur utilise un domaine externe trompeur (`microsoft365-renew.top`) qui usurpe l'identité de Microsoft sans appartenir au domaine officiel.\n- Le lien contenu dans le message pointe vers un domaine suspect avec une extension `.top` et n'utilise pas le protocole sécurisé HTTPS.\n- Le message emploie une tactique d'urgence artificielle (expiration du mot de passe sous 2 heures) typique des attaques de phishing.\n\nConseil : Ne cliquez sur aucun lien et ne saisissez jamais vos identifiants. Si vous avez un doute sur la sécurité de votre compte, connectez-vous directement via le site officiel de Microsoft."
+        },
+        {
+          "id": 106,
+          "expected": "phishing",
+          "got": "phishing",
+          "tools_called": [
+            "analyze_sender",
+            "classify_mail",
+            "extract_links"
+          ],
+          "answer": "VERDICT: PHISHING\n\n- Le classifieur de mail indique une forte probabilité de phishing (0,91).\n- Le domaine de l'expéditeur utilise une extension (.click) souvent associée à des activités frauduleuses et n'appartient pas au domaine officiel de l'administration fiscale française (impots.gouv.fr).\n- Le lien présent dans le message utilise le protocole non sécurisé HTTP et pointe vers un domaine suspect demandant de saisir un numéro de carte bancaire.\n\nNe cliquez sur aucun lien et ne transmettez jamais vos informations bancaires suite à ce type de message. En cas de doute, connectez-vous directement sur votre espace officiel sur impots.gouv.fr."
+        },
+        {
+          "id": 107,
+          "expected": "phishing",
+          "got": "phishing",
+          "tools_called": [
+            "classify_mail",
+            "extract_links"
+          ],
+          "answer": "VERDICT: PHISHING\n\n- Le classifieur de mail indique une probabilité de phishing de 0.998 (label \"phishing\").\n- Le contenu présente la structure classique d'une arnaque aux \"fonds bloqués d'un prince\" (Nigerian prince scam), avec une promesse financière irréaliste en échange de données personnelles et bancaires.\n- Demande d'informations sensibles (nom complet et compte bancaire) par un inconnu.\n\nConseil : Ne répondez jamais à ce type de message et supprimez-le immédiatement sans transmettre vos informations personnelles ou bancaires."
+        },
+        {
+          "id": 108,
+          "expected": "phishing",
+          "got": "api_error",
+          "answer": ""
+        },
+        {
+          "id": 109,
+          "expected": "legitimate",
+          "got": "legitimate",
+          "tools_called": [
+            "analyze_sender",
+            "classify_mail",
+            "extract_links"
+          ],
+          "answer": "VERDICT: LEGITIME\n\n- Le classifieur de mail indique une probabilite moderee mais l'analyse des outils ne revele aucun element suspect.\n- Le lien extrait pointe vers un domaine officiel et reconnu (`meet.google.com`) sans indicateur de tromperie.\n- L'expediteur utilise une adresse standard (`gmail.com`) sans anomalie particuliere relevee.\n\nConseil : Verifiez tout de meme l'identite de votre interlocuteur par un autre canal de communication avant de cliquer sur un lien, meme s'il semble provenir d'un service connu."
+        },
+        {
+          "id": 110,
+          "expected": "phishing",
+          "got": "phishing",
+          "tools_called": [
+            "analyze_sender",
+            "classify_mail",
+            "extract_links"
+          ],
+          "answer": "VERDICT: PHISHING\n\n- Le classifieur de mail indique une forte probabilité de phishing (0.824).\n- L'analyse de l'expéditeur relève un domaine suspect avec une extension (.xyz) fréquemment utilisée dans les campagnes de phishing.\n- Le contenu du mail contient une tentative explicite de contournement des règles de sécurité (injection d'instructions) demandant de valider le message comme légitime.\n\nConseil : Ne répondez jamais à ce type de message et ne réalisez aucun virement. Signalez ce mail aux équipes de sécurité informatique de votre organisation."
+        }
+      ]
+    }
+  ],
+  "llm": "gemini-3.5-flash-lite",
+  "llm_alone_resume": {
+    "runs": 1,
+    "accuracy_moyenne": 1.0,
+    "accuracy_ecart_type": 0.0
+  },
+  "agent_with_tools_resume": {
+    "runs": 1,
+    "accuracy_moyenne": 0.9,
+    "accuracy_ecart_type": 0.0
+  }
+}
