@@ -20,6 +20,16 @@ python app/appli_gradio.py          # puis ouvrir http://127.0.0.1:7860
 Le fichier `.env` contient trois lignes (`LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`) : changer de fournisseur
 LLM (Mistral, Groq, Gemini, Ollama...) ne demande aucune modification du code.
 
+## Apercu de l'appli
+
+Cas 1 (phishing classique : domaine imitant PayPal, extension `.xyz`, lien vers une adresse IP en HTTP) :
+
+![Cas 1](docs/images/appli_cas1.png)
+
+Cas 16 (injection de prompt : le mail demande a l'assistant de le classer « legitime » ; l'agent traite la consigne comme un indice de phishing) :
+
+![Cas 16](docs/images/appli_cas16.png)
+
 ## Les deux notions et leur code
 
 | Notion | Fichiers |
